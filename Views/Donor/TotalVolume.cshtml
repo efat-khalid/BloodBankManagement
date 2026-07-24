@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Total Blood Volume";
+}
+
+<h2>Total Blood Collected</h2>
+
+<div class="alert alert-success">
+    <h3>@ViewBag.TotalVolume mL</h3>
+</div>
+
+<p>
+    This value was calculated using LINQ
+    <strong>Sum()</strong> over all donation records.
+</p>
+
+<a href="/Donor/Index" class="btn btn-secondary">
+    Back to Donor List
+</a>

@@ -1,0 +1,69 @@
+﻿@model IEnumerable<BloodBankManagement.Models.Donor>
+
+@{
+    ViewData["Title"] = "Donor List";
+}
+
+<h2>Donor List</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<p>
+    <a href="/Donor/Create" class="btn btn-primary">
+        Add New Donor
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Donor ID</th>
+            <th>Full Name</th>
+            <th>Blood Group</th>
+            <th>Contact No</th>
+            <th>City</th>
+            <th>Last Donation Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var donor in Model)
+        {
+            <tr>
+                <td>@donor.DonorId</td>
+                <td>@donor.FullName</td>
+                <td>@donor.BloodGroup</td>
+                <td>@donor.ContactNo</td>
+                <td>@donor.City</td>
+                <td>
+                    @(donor.LastDonationDate.HasValue
+                        ? donor.LastDonationDate.Value.ToString("yyyy-MM-dd")
+                        : "No donation yet")
+                </td>
+
+                <td>
+                    <a href="/Donor/Details/@donor.DonorId"
+                       class="btn btn-info btn-sm">
+                        Details
+                    </a>
+
+                    <a href="/Donor/Edit/@donor.DonorId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="/Donor/Delete/@donor.DonorId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

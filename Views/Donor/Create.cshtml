@@ -1,0 +1,105 @@
+﻿@model BloodBankManagement.Models.Donor
+
+@{
+    ViewData["Title"] = "Create Donor";
+}
+
+<h2>Create Donor</h2>
+
+<form method="post" action="/Donor/Create">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label>Full Name</label>
+        <input type="text"
+               name="FullName"
+               value="@Model?.FullName"
+               class="form-control" />
+
+        @Html.ValidationMessage(
+            "FullName",
+            "",
+            new { @class = "text-danger" }
+        )
+    </div>
+
+    <div class="mb-3">
+        <label>Blood Group</label>
+
+        <select name="BloodGroup" class="form-control">
+            <option value="">-- Select Blood Group --</option>
+
+            @foreach (var group in new[]
+            {
+                "A+", "A-", "B+", "B-",
+                "AB+", "AB-", "O+", "O-"
+            })
+            {
+                if (Model?.BloodGroup == group)
+                {
+                    <option value="@group" selected>@group</option>
+                }
+                else
+                {
+                    <option value="@group">@group</option>
+                }
+            }
+        </select>
+
+        @Html.ValidationMessage(
+            "BloodGroup",
+            "",
+            new { @class = "text-danger" }
+        )
+    </div>
+
+    <div class="mb-3">
+        <label>Contact Number</label>
+        <input type="text"
+               name="ContactNo"
+               value="@Model?.ContactNo"
+               class="form-control" />
+
+        @Html.ValidationMessage(
+            "ContactNo",
+            "",
+            new { @class = "text-danger" }
+        )
+    </div>
+
+    <div class="mb-3">
+        <label>City</label>
+        <input type="text"
+               name="City"
+               value="@Model?.City"
+               class="form-control" />
+
+        @Html.ValidationMessage(
+            "City",
+            "",
+            new { @class = "text-danger" }
+        )
+    </div>
+
+    <div class="mb-3">
+        <label>Last Donation Date</label>
+        <input type="date"
+               name="LastDonationDate"
+               value="@(Model?.LastDonationDate?.ToString("yyyy-MM-dd"))"
+               class="form-control" />
+
+        @Html.ValidationMessage(
+            "LastDonationDate",
+            "",
+            new { @class = "text-danger" }
+        )
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Create
+    </button>
+
+    <a href="/Donor/Index" class="btn btn-secondary">
+        Back
+    </a>
+</form>
